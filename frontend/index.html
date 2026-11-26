@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F5">
+  <title>SaveTube — your video toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="home-shell">
+    <section class="hero">
+      <span class="eyebrow">A quieter way to save</span>
+      <h1>Keep the videos<br><span>you want close.</span></h1>
+      <p>Choose a format, then save a video for personal use.</p>
+      <form id="lookup-form" class="url-form">
+        <label class="sr-only" for="video-url">YouTube video URL</label>
+        <input id="video-url" type="url" placeholder="Paste a YouTube link…" autocomplete="url" required>
+        <button class="paste-button" type="button" aria-label="Paste link from clipboard" title="Paste from clipboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button id="fetch-button" type="submit">Fetch video <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="status-message" class="message" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <section id="loading-skeleton" class="loading-skeleton hidden" aria-hidden="true">
+      <div class="skeleton skeleton-thumbnail"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line short"></div>
+      <div class="skeleton skeleton-line"></div>
+    </section>
+    <section id="video-result" class="result-card hidden" aria-live="polite">
+      <div class="video-summary">
+        <img id="thumbnail" alt="Video thumbnail">
+        <div><h2 id="video-title"></h2><p id="video-duration"></p></div>
+      </div>
+      <h3>Choose a format</h3>
+      <div id="format-list" class="format-list"></div>
+      <p class="fine-print">Only download content you have permission to use.</p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
